@@ -1,0 +1,5 @@
+{
+  "appId": "com.tomgoral.app",
+  "appName": "calculator-app",
+  "webDir": "dist"
+}

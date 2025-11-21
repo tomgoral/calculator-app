@@ -1,0 +1,162 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #f9fafb;
+  background-color: #0f172a;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-root {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.calculator {
+  width: 100%;
+  max-width: 360px;
+  background: linear-gradient(145deg, #0b1220, #020617);
+  border-radius: 24px;
+  padding: 16px;
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.9),
+    0 10px 10px rgba(15, 23, 42, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.calc-header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 4px 0;
+}
+
+.calc-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.calc-subtitle {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.calc-display {
+  background: radial-gradient(circle at top, #020617, #020617 40%, #020617);
+  border-radius: 18px;
+  padding: 16px 12px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  min-height: 72px;
+  border: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.calc-display-text {
+  font-size: 2.3rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calc-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.calc-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 14px 0;
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.08s ease-out, box-shadow 0.08s ease-out,
+    background 0.15s ease-out, color 0.15s ease-out;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.6);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-default {
+  background: #0f172a;
+  color: #e5e7eb;
+}
+
+.btn-operator {
+  background: #1e293b;
+  color: #f97316;
+}
+
+.btn-accent {
+  background: #0f172a;
+  color: #f97316;
+}
+
+.btn-primary {
+  background: #f97316;
+  color: #0b1120;
+}
+
+.btn-zero {
+  grid-column: span 2;
+}
+
+/* Pressed state */
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.6);
+}
+
+/* Desktop hover (optional) */
+@media (hover: hover) {
+  .btn:hover {
+    filter: brightness(1.1);
+  }
+}
+
+/* Make sure it looks good on very small screens */
+@media (max-width: 360px) {
+  .calculator {
+    padding: 12px;
+  }
+
+  .calc-display-text {
+    font-size: 2rem;
+  }
+
+  .btn {
+    padding: 12px 0;
+    font-size: 1rem;
+  }
+}
